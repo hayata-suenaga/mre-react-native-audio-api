@@ -1,10 +1,10 @@
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID;
-const EAS_OWNER = process.env.EAS_OWNER;
+const ID = "com.mre.reactnativeaudioapi";
 
 export default {
   expo: {
     name: "mre-react-native-audio-api",
-    slug: "mre-react-native-audio-api",
+    slug: "react-native-audio-api",
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/images/icon.png",
@@ -12,6 +12,10 @@ export default {
     userInterfaceStyle: "automatic",
     ios: {
       icon: "./assets/expo.icon",
+      bundleIdentifier: ID,
+      infoPlist: {
+        ITSAppUsesNonExemptEncryption: false,
+      },
     },
     android: {
       adaptiveIcon: {
@@ -25,6 +29,7 @@ export default {
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
       ],
+      package: ID,
     },
     web: {
       output: "static",
@@ -54,6 +59,5 @@ export default {
         projectId: EAS_PROJECT_ID,
       },
     },
-    owner: EAS_OWNER,
   },
 };
